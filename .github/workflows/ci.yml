@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verilator:
+    name: ${{ matrix.name }} (Verilator)
+    runs-on: ubuntu-24.04
+    container: verilator/verilator:v5.054
+    timeout-minutes: 20
+    defaults:
+      run:
+        shell: bash
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Lint
+            template: templates/lint_verilator.toml
+          - name: Verify all
+            template: templates/verify_verilator_all.toml
+
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+
+      - name: Install Bender
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends curl xz-utils
+          curl --fail --silent --show-error --location \
+            https://github.com/pulp-platform/bender/releases/download/v0.32.1/bender-installer.sh \
+            | CARGO_HOME="$RUNNER_TEMP/bender" INSTALLER_NO_MODIFY_PATH=1 sh
+          echo "$RUNNER_TEMP/bender/bin" >> "$GITHUB_PATH"
+
+      - uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+
+      - name: Install dashygo097/dicflow from Bender.lock
+        run: |
+          bender --no-progress checkout
+          dicflow_source=$(bender --no-progress path dicflow)
+          uv tool install --python 3.13 "$dicflow_source"
+          uv tool dir --bin >> "$GITHUB_PATH"
+
+      - name: Run ${{ matrix.name }}
+        env:
+          TEMPLATE: ${{ matrix.template }}
+        run: |
+          dicflow init --template "$TEMPLATE"
+          dicflow workflow

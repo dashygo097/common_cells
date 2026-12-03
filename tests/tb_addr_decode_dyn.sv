@@ -6,8 +6,6 @@ module tb_addr_decode_dyn #(
     parameter bit EXTENDED_END = 1'b1,
     parameter int unsigned RANDOM_CASES = 1000
 ) ();
-  timeunit 1ns; timeprecision 1ps;
-
   localparam int unsigned IdWidth  = cc_pkg::index_width(NUM_IDS);
   localparam int unsigned EndWidth = ADDR_WIDTH + 1;
   typedef logic [ADDR_WIDTH-1:0] addr_t;

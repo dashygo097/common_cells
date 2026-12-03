@@ -3,8 +3,6 @@
 module tb_register_bank #(
     parameter int unsigned RANDOM_CYCLES = 1000
 ) ();
-  timeunit 1ns; timeprecision 1ps;
-
   localparam int unsigned AddrWidth = 16;
   localparam int unsigned DataWidth = 32;
   localparam int unsigned NumRegs   = 5;

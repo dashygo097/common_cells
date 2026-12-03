@@ -2,8 +2,6 @@ module tb_fifo #(
     parameter int unsigned DEPTH = 4,
     parameter int unsigned RANDOM_CYCLES = 1000
 ) ();
-  timeunit 1ns; timeprecision 1ps;
-
   typedef struct packed {logic [31:0] data;} packet_t;
 
   logic clk_i;

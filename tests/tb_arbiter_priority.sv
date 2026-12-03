@@ -5,8 +5,6 @@ module tb_arbiter_priority #(
     parameter int unsigned PRIORITY_CFG = 0,
     parameter int unsigned RANDOM_CASES = 1000
 ) ();
-  timeunit 1ns; timeprecision 1ps;
-
   localparam int unsigned IndexWidth = cc_pkg::index_width(NUM_INPUTS);
   typedef logic [NUM_INPUTS-1:0] req_t;
   typedef logic [IndexWidth-1:0] index_t;

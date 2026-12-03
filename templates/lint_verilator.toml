@@ -1,0 +1,13 @@
+schema_version = 7
+
+[design]
+top = ""
+
+[technology.generic]
+targets = ["generic"]
+
+[flow.lint.verilator]
+options = ["-Wall", "-Wno-fatal"]
+
+[workflow]
+stages = ["lint"]

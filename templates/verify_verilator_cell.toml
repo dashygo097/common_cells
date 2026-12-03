@@ -1,0 +1,14 @@
+schema_version = 7
+
+[technology.generic]
+targets = ["generic"]
+
+[flow.verify.verilator]
+seeds = [1, 2, 3]
+options = ["-Wall", "-Wno-fatal", "--timescale", "1ns/1ps"]
+
+[flow.verify.verilator.verify_xxx]
+top = "tb_xxx"
+
+[workflow]
+stages = ["verify"]
