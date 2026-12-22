@@ -1,6 +1,6 @@
 packages:
   dicflow:
-    revision: 2a93c5a96d4945916ec2603cbaf81fdc3a1610ec
+    revision: 64ae64794c2812ba3d1295d7e55146a1534465c7
     version: null
     source:
       Git: https://github.com/dashygo097/dicflow.git
